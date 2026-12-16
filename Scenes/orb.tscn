@@ -28,4 +28,4 @@ debug_color = Color(0.61012006, 0.5373051, 0.12899506, 0.41960785)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 visible = false
 billboard = 1
-text = "E to claim"
+text = "Hold E to claim"

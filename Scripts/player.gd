@@ -10,9 +10,12 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var neck := $Neck
 @onready var camera := %Camera3D
 @onready var raycast: RayCast3D = $Neck/Camera3D/RayCast3D
-@onready var interactProgress := $TextureProgressBar
+@onready var interactProgress := $CenterContainer/TextureProgressBar
 var current_interactable = null
 var time_held = 0
+
+func _ready() -> void:
+	pass
 
 # handles events that don't have functions (yet)
 func _unhandled_input(event):
@@ -76,17 +79,24 @@ func check_hover_collision(delta):
 				current_interactable.show_prompt()
 				
 			if Input.is_action_pressed("interact"):
+				interactProgress.visible = true
 				time_held += delta
 				print(time_held)
 			else:
+				interactProgress.visible = false
 				time_held = 0
 			
 			if time_held >= INTERACT_TIME:
+				interactProgress.visible = false
 				activate()
 				time_held = 0
 		else:
+			interactProgress.visible = false
+			time_held = 0
 			hide_current_prompt()
 	else:
+		interactProgress.visible = false
+		time_held = 0
 		hide_current_prompt()
 
 func hide_current_prompt():
