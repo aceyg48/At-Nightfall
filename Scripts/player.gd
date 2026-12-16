@@ -11,14 +11,19 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var neck := $Neck
 @onready var camera := %Camera3D
 @onready var raycast: RayCast3D = $Neck/Camera3D/RayCast3D
-@onready var interactProgress := $CenterContainer/TextureProgressBar
+@onready var interactProgress := $CenterContainer/InteractProgress
+@onready var staminaBar := $StaminaBar
 @onready var interactProgCont := $CenterContainer
 var current_interactable = null
 var time_held = 0
+var stamina = 100
+var is_sprinting: bool = false
+var endurance: Vector2 = Vector2(15.0, 7.5) # Split into how fast it depletes and how fast you get it respectively
 
 func _ready() -> void:
-	interactProgCont.size = Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
-
+	DisplayServer.window_get_size()
+	interactProgCont.size = Vector2(get_viewport().get_visible_rect().size)
+	
 
 # handles events that don't have functions (yet)
 func _unhandled_input(event):
@@ -43,10 +48,21 @@ func _unhandled_input(event):
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-60), deg_to_rad(60))
 
 func _physics_process(delta):
+	stamina = clamp(stamina, 0, 100)
 	handle_input_and_movement(delta)
 	check_hover_collision(delta)
 	move_and_slide()
+	stamina_handler(delta)
 	interactProgress.value = time_held
+	staminaBar.value = stamina
+
+func stamina_handler(delta):
+	if is_sprinting:
+		stamina -= endurance.x * delta
+		print(stamina)
+	else:
+		stamina += endurance.y * delta
+		print(stamina)
 
 func handle_input_and_movement(delta):
 		# Add the gravity.
@@ -65,6 +81,7 @@ func handle_input_and_movement(delta):
 	# we'll need to get which direction the neck thinks is forward.
 	var direction = (neck.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if Input.is_action_pressed("sprint"):
+		is_sprinting = true
 		if direction:
 			velocity.x = direction.x * SPRINT_SPEED
 			velocity.z = direction.z * SPRINT_SPEED
@@ -72,6 +89,7 @@ func handle_input_and_movement(delta):
 			velocity.x = move_toward(velocity.x, 0, SPRINT_SPEED)
 			velocity.z = move_toward(velocity.z, 0, SPRINT_SPEED)
 	else:
+		is_sprinting = false
 		if direction:
 			velocity.x = direction.x * SPEED
 			velocity.z = direction.z * SPEED

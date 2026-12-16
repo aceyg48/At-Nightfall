@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ckyttm53yuxhx"]
 
 [ext_resource type="Script" uid="uid://i530qj0uabx7" path="res://Scripts/player.gd" id="1_v0iea"]
-[ext_resource type="Texture2D" uid="uid://clop12whae1cq" path="res://progressWheel.png" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://b6en58r7yig20" path="res://progressWheel_alt1.png" id="2_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://dp43e2u33pad6" path="res://crosshair.png" id="3_fkybt"]
+[ext_resource type="Texture2D" uid="uid://dl7ouefpdxhud" path="res://staminaBar.png" id="3_vgqql"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v0iea"]
 
@@ -29,10 +31,22 @@ target_position = Vector3(0, 0, -5)
 offset_right = 1207.0
 offset_bottom = 813.0
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="CenterContainer" unique_id=1785018687]
+[node name="InteractProgress" type="TextureProgressBar" parent="CenterContainer" unique_id=1785018687]
 layout_mode = 2
 max_value = 3.0
 step = 0.1
 fill_mode = 4
 radial_initial_angle = 180.0
-texture_progress = ExtResource("3_6t5aa")
+texture_progress = ExtResource("2_6t5aa")
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=503642578]
+layout_mode = 2
+texture = ExtResource("3_fkybt")
+
+[node name="StaminaBar" type="TextureProgressBar" parent="." unique_id=1730695581]
+offset_left = 3.0
+offset_top = 775.0
+offset_right = 131.0
+offset_bottom = 807.0
+value = 100.0
+texture_progress = ExtResource("3_vgqql")
