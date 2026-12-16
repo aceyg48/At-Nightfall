@@ -3,7 +3,11 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_qvte6"]
 size = Vector3(60, 2, 60)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d155t"]
+albedo_color = Color(0.36862746, 0.53333336, 0.0627451, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_688p1"]
+material = SubResource("StandardMaterial3D_d155t")
 size = Vector3(60, 2, 60)
 
 [node name="Ground" type="StaticBody3D" unique_id=1799781922]
