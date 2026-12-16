@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ckyttm53yuxhx"]
+
+[ext_resource type="Script" uid="uid://i530qj0uabx7" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://cd23b3uk31vy1" path="res://Untitled.png" id="2_vgqql"]
+[ext_resource type="Texture2D" uid="uid://clbwob3pxyxqv" path="res://Untitled3.png" id="4_x3wgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v0iea"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cvnsp"]
+
+[node name="Player" type="CharacterBody3D" unique_id=414189301]
+script = ExtResource("1_v0iea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978502988]
+shape = SubResource("CapsuleShape3D_v0iea")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1815040724]
+mesh = SubResource("CapsuleMesh_cvnsp")
+
+[node name="Neck" type="Node3D" parent="." unique_id=1620738406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Neck" unique_id=849569586]
+unique_name_in_owner = true
+
+[node name="RayCast3D" type="RayCast3D" parent="Neck/Camera3D" unique_id=1456917686]
+target_position = Vector3(0, 0, -5)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1785018687]
+offset_left = 534.0
+offset_top = 232.0
+offset_right = 564.0
+offset_bottom = 262.0
+max_value = 5.0
+step = 0.1
+fill_mode = 4
+texture_under = ExtResource("2_vgqql")
+texture_progress = ExtResource("4_x3wgy")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=858304207]

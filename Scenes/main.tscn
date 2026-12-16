@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c8qc62ls1vyns"]
+
+[ext_resource type="PackedScene" uid="uid://bia61ba2g68wx" path="res://Scenes/ground.tscn" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://ckyttm53yuxhx" path="res://Scenes/player.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://de3fqnnq7n4t2" path="res://Scenes/wall.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://dc0uhqcewqobv" path="res://Scenes/goal.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://b08u4aghxrybe" path="res://Scenes/orb.tscn" id="5_kry3j"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8gbba"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jjvhh"]
+sky_material = SubResource("ProceduralSkyMaterial_8gbba")
+
+[sub_resource type="Environment" id="Environment_kry3j"]
+background_mode = 2
+sky = SubResource("Sky_jjvhh")
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_kry3j"]
+size = Vector3(2, 0.5, 2)
+
+[node name="Node3D" type="Node3D" unique_id=2129662466]
+
+[node name="Orb" parent="." unique_id=1774074438 instance=ExtResource("5_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -15)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1994204389]
+environment = SubResource("Environment_kry3j")
+
+[node name="Ground" parent="." unique_id=1799781922 instance=ExtResource("1_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Player" parent="." unique_id=414189301 instance=ExtResource("2_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="wall" parent="." unique_id=1520206567 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=805583096]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 18, 18)
+
+[node name="Goal" parent="." unique_id=464464204 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Goal" unique_id=1610987904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_kry3j")
