@@ -3,7 +3,7 @@ extends CharacterBody3D
 const SPEED = 5.0
 const SPRINT_SPEED = 10.0
 const JUMP_VELOCITY = 4.5
-const INTERACT_TIME = 5.0
+const INTERACT_TIME = 3.0
 
 # gravity from project settings
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -12,11 +12,13 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var camera := %Camera3D
 @onready var raycast: RayCast3D = $Neck/Camera3D/RayCast3D
 @onready var interactProgress := $CenterContainer/TextureProgressBar
+@onready var interactProgCont := $CenterContainer
 var current_interactable = null
 var time_held = 0
 
 func _ready() -> void:
-	pass
+	interactProgCont.size = Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
+
 
 # handles events that don't have functions (yet)
 func _unhandled_input(event):
