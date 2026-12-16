@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 const SPEED = 5.0
+const SPRINT_SPEED = 10.0
 const JUMP_VELOCITY = 4.5
 const INTERACT_TIME = 5.0
 
@@ -61,12 +62,20 @@ func handle_input_and_movement(delta):
 	# to get the correct direction, instead of just assuming north is forward,
 	# we'll need to get which direction the neck thinks is forward.
 	var direction = (neck.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+	if Input.is_action_pressed("sprint"):
+		if direction:
+			velocity.x = direction.x * SPRINT_SPEED
+			velocity.z = direction.z * SPRINT_SPEED
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPRINT_SPEED)
+			velocity.z = move_toward(velocity.z, 0, SPRINT_SPEED)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		if direction:
+			velocity.x = direction.x * SPEED
+			velocity.z = direction.z * SPEED
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+			velocity.z = move_toward(velocity.z, 0, SPEED)
 
 func check_hover_collision(delta):
 	if raycast.is_colliding():
