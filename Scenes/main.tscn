@@ -35,9 +35,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 [node name="Player" parent="." unique_id=414189301 instance=ExtResource("2_8gbba")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="wall" parent="." unique_id=1520206567 instance=ExtResource("3_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4)
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=805583096]
 transform = Transform3D(0.8877611, -0.32548445, 0.32548445, 0, 0.7071068, 0.7071068, -0.4603045, -0.62774193, 0.62774193, 19.760431, 24.510208, 18)
 shadow_enabled = true
@@ -48,3 +45,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Goal" unique_id=1610987904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 mesh = SubResource("BoxMesh_kry3j")
+
+[node name="Maze" type="Node" parent="." unique_id=386572660]
+
+[node name="wall" parent="Maze" unique_id=1520206567 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4)
+
+[node name="wall3" parent="Maze" unique_id=1543535497 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, -4)
+
+[node name="wall4" parent="Maze" unique_id=37409387 instance=ExtResource("3_8gbba")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 1.5, -2)
+
+[node name="wall2" parent="Maze" unique_id=604585666 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, -4)
