@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b08u4aghxrybe"]
+
+[ext_resource type="Script" uid="uid://dkst06w5cjr4x" path="res://Scripts/orb.gd" id="1_caui3"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_v0iea"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cvnsp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vgqql"]
+radius = 3.0
+
+[node name="Orb" type="StaticBody3D" unique_id=1774074438]
+script = ExtResource("1_caui3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1857227785]
+mesh = SubResource("SphereMesh_v0iea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=637216354]
+shape = SubResource("SphereShape3D_cvnsp")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1669664166]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=20623764]
+shape = SubResource("SphereShape3D_vgqql")
+debug_color = Color(0.61012006, 0.5373051, 0.12899506, 0.41960785)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=54635043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+visible = false
+billboard = 1
+text = "Hold E to claim"

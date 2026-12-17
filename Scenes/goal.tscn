@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dc0uhqcewqobv"]
+
+[ext_resource type="Script" uid="uid://dq6wr7yq80ueh" path="res://Scripts/goal.gd" id="1_paeek"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ax2ce"]
+size = Vector3(2, 1, 2)
+
+[node name="Goal" type="Area3D" unique_id=464464204]
+script = ExtResource("1_paeek")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=379028374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_ax2ce")
+debug_color = Color(0.9980281, 0, 0.16304353, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

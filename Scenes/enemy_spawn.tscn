@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ct72v4hs48h4w"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uu2xw"]
+radius = 1.0
+
+[node name="EnemySpawn" type="Area3D" unique_id=1143779957]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=907249412]
+shape = SubResource("SphereShape3D_uu2xw")
+debug_color = Color(0.99726564, 0, 0.1793904, 0.41960785)

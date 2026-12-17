@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://ckyttm53yuxhx"]
+
+[ext_resource type="Script" uid="uid://i530qj0uabx7" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://b6en58r7yig20" path="res://progressWheel_alt1.png" id="2_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://dp43e2u33pad6" path="res://crosshair.png" id="3_fkybt"]
+[ext_resource type="Texture2D" uid="uid://dl7ouefpdxhud" path="res://staminaBar.png" id="3_vgqql"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v0iea"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cvnsp"]
+
+[node name="Player" type="CharacterBody3D" unique_id=414189301]
+script = ExtResource("1_v0iea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978502988]
+shape = SubResource("CapsuleShape3D_v0iea")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1815040724]
+mesh = SubResource("CapsuleMesh_cvnsp")
+
+[node name="Neck" type="Node3D" parent="." unique_id=1620738406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Neck" unique_id=849569586]
+unique_name_in_owner = true
+
+[node name="RayCast3D" type="RayCast3D" parent="Neck/Camera3D" unique_id=1456917686]
+target_position = Vector3(0, 0, -5)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1304651836]
+offset_right = 1207.0
+offset_bottom = 813.0
+
+[node name="InteractProgress" type="TextureProgressBar" parent="CenterContainer" unique_id=1785018687]
+layout_mode = 2
+max_value = 3.0
+step = 0.1
+fill_mode = 4
+radial_initial_angle = 180.0
+texture_progress = ExtResource("2_6t5aa")
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=503642578]
+layout_mode = 2
+texture = ExtResource("3_fkybt")
+
+[node name="StaminaBar" type="TextureProgressBar" parent="." unique_id=1730695581]
+offset_left = 3.0
+offset_top = 775.0
+offset_right = 131.0
+offset_bottom = 807.0
+value = 100.0
+texture_progress = ExtResource("3_vgqql")
